@@ -19,7 +19,7 @@ local conDown, conDownImg = returnAnimation("assets/conveyor-down.png", 32, 64)
 -- Settings scenery
 
 local scenery = SceneryInit(
-        { path = "path.to.scene1"; key = ""; default = "true" }
+        { path = "scenes/marinator"; key = "marinator"; default = "true" }
 )
 scenery:hook(love)
 
