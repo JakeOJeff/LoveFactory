@@ -5,6 +5,12 @@ local SceneryInit = require "lib.scenery"
 
 -- 
 
+function returnAnimation(image, gX, gY)
+    gX, gY = gX or 0, gY or 0
+    local img = love.graphics.newImage(image)
+    local g = anim8.newGrid(gX, gY, img:getWidth(), img:getHeight())
+    return anim8.newAnimation(g('1-2', 1), 0.2), img
+end
 -- Requiring assets 
 
 local heart_unmarinated = love.graphics.newImage("assets/heart-unmarinated.png")
@@ -23,10 +29,3 @@ local scenery = SceneryInit(
 )
 scenery:hook(love)
 
-
-function returnAnimation(image, gX, gY)
-    gX, gY = gX or 0, gY or 0
-    local img = love.graphics.newImage(image)
-    local g = anim8.newGrid(gX, gY, img:getWidth(), img:getHeight())
-    return anim8.newAnimation(g('1-2', 1), 0.2), img
-end
